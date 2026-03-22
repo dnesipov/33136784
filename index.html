@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-<meta charset="utf-8">
-<title>YM Counter</title>
+  <meta charset="UTF-8">
+  <title>YM Counter</title>
 </head>
 <body>
+
 <script type="text/javascript">
 (function(m,e,t,r,i,k,a){
   m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -14,38 +15,50 @@
 })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
 // Инициализация счётчика
-ym(68922862, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+ym(68922862, "init", {
+    clickmap:true,
+    trackLinks:true,
+    accurateTrackBounce:true,
+    webvisor:true
+});
 
 // Привязка целей
-function attachYM(){
-  // Попап / кнопки заявки
-  document.querySelectorAll('a,button').forEach(function(el){
-    if(!el.dataset.ym){
-      var txt = (el.innerText||"").toLowerCase();
-      el.addEventListener("click", function(){
-        if(txt.includes("запис") || txt.includes("остав") || txt.includes("заяв")) {
-          ym(68922862, 'reachGoal', 'popup_open');
+function attachYM() {
+    // Попап / кнопки заявки
+    document.querySelectorAll('a, button').forEach(function(el){
+        if(!el.dataset.ym){
+            var txt = (el.innerText || "").toLowerCase();
+            el.addEventListener("click", function(){
+                if(txt.includes("запис") || txt.includes("остав") || txt.includes("заяв")) {
+                    ym(68922862, 'reachGoal', 'popup_open');
+                }
+            });
+            el.dataset.ym = "1";
         }
-      });
-      el.dataset.ym = "1";
-    }
-  });
+    });
 
-  // Меню
-  document.querySelectorAll('.t-menu a').forEach(function(link){
-    if(!link.dataset.ym){
-      link.addEventListener("click", function(){
-        ym(68922862, 'reachGoal', 'menu_click');
-      });
-      link.dataset.ym = "1";
-    }
-  });
+    // Меню
+    document.querySelectorAll('.t-menu a').forEach(function(link){
+        if(!link.dataset.ym){
+            link.addEventListener("click", function(){
+                ym(68922862, 'reachGoal', 'menu_click');
+            });
+            link.dataset.ym = "1";
+        }
+    });
 }
 
-// MutationObserver для динамических элементов
+// MutationObserver для динамически появляющихся элементов
 var observer = new MutationObserver(attachYM);
 observer.observe(document.body, {childList:true, subtree:true});
 attachYM();
 </script>
+
+<noscript>
+<div>
+    <img src="https://mc.yandex.ru/watch/68922862" style="position:absolute; left:-9999px;" alt=""/>
+</div>
+</noscript>
+
 </body>
 </html>
