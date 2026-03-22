@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>YM Counter</title>
+</head>
+<body>
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){
+  m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  k=e.createElement(t), a=e.getElementsByTagName(t)[0];
+  k.async=1; k.src=r; a.parentNode.insertBefore(k,a);
+})(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+// Инициализация счётчика
+ym(68922862, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+
+// Привязка целей
+function attachYM(){
+  // Попап / кнопки заявки
+  document.querySelectorAll('a,button').forEach(function(el){
+    if(!el.dataset.ym){
+      var txt = (el.innerText||"").toLowerCase();
+      el.addEventListener("click", function(){
+        if(txt.includes("запис") || txt.includes("остав") || txt.includes("заяв")) {
+          ym(68922862, 'reachGoal', 'popup_open');
+        }
+      });
+      el.dataset.ym = "1";
+    }
+  });
+
+  // Меню
+  document.querySelectorAll('.t-menu a').forEach(function(link){
+    if(!link.dataset.ym){
+      link.addEventListener("click", function(){
+        ym(68922862, 'reachGoal', 'menu_click');
+      });
+      link.dataset.ym = "1";
+    }
+  });
+}
+
+// MutationObserver для динамических элементов
+var observer = new MutationObserver(attachYM);
+observer.observe(document.body, {childList:true, subtree:true});
+attachYM();
+</script>
+</body>
+</html>
